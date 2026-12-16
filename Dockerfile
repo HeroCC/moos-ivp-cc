@@ -1,4 +1,4 @@
-FROM moosivp/moos-ivp:9289b70-gui as cc_builddeps
+FROM moosivp/moos-ivp:v26.11.0-gui AS cc_builddeps
 
 USER root
 RUN apt-get -y update && DEBIAN_FRONTEND=noninteractive apt-get install -y libssl-dev \
@@ -17,7 +17,7 @@ RUN svn co -r120 https://oceanai.mit.edu/svn/moos-ivp-pavlab-aro moos-ivp-pavlab
 RUN cd "${HOME}/moos-ivp-pavlab" && ./build.sh
 
 FROM cc_builddeps
-LABEL maintainer = Conlan Cesar <conlanc@csail.mit.edu>
+LABEL maintainer="Conlan Cesar <conlanc@csail.mit.edu>"
 
 ENV MOOS="moos-ivp-cc"
 ENV PATH="/home/moos/${MOOS}/bin:${PATH}"
